@@ -1,16 +1,51 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Currently, two official plugins are available:
+EARTHQUAKE MONITOR
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    Earthquake Monitor is a responsive single-page web application built with React and Material UI that fetches, normalizes, filters, and displays real-time global seismic activity from the U.S. Geological Survey (USGS) GeoJSON feeds.
 
-## React Compiler
+    Informational Disclaimer:
+This application is intended solely for educational and analytical exploration. It is not an emergency-warning or life-safety service. Always follow official civil protection authorities during seismic events.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    Features:
+Real-time USGS GeoJSON feed integration with timeframe switching (Past Hour, Past 24 Hours, Past 7 Days) and feed generation timestamp display.
 
-## Expanding the Oxlint configuration
+Multi-criteria filtering by minimum magnitude, maximum hypocenter depth, occurrence date, and location keyword search, with automatic persistence in localStorage.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Paginated and sortable earthquake table (sort by magnitude, location, depth, or local occurrence time).
+
+Dedicated event detail route ("/earthquake/:id") showing full seismic metadata, UTC and local timestamps, coordinates, felt reports, and direct link to the official USGS event page.
+
+Local bookmarking system ("/saved") allowing users to save seismic events and attach personal observation notes in localStorage.
+
+Graceful loading skeletons, empty filter states, error handling with retry action, AbortController request cleanup, and a custom 404 route.
+
+    Tech Stack:
+React 19 + Vite
+Material UI (MUI v7) and MUI Icons
+React Router v7
+USGS Earthquake Hazards Program GeoJSON Summary API
+Browser localStorage via custom useLocalStorage hook
+
+    Project Structure:
+"docs/plan.md" — Architecture, data model, scope, testing plan, and completion evidence.
+"src/api/usgsApi.js" — USGS feed fetching and GeoJSON feature normalization.
+"src/components/" — Reusable UI components (Navbar, DisclaimerBanner, FilterPanel, EarthquakeTable, MagnitudeChip).
+"src/context/EarthquakeContext.jsx" — Global state management for feeds, filters, and saved events.
+"src/hooks/useLocalStorage.js" — Reusable persistent state hook synchronized with localStorage.
+"src/pages/" — Route views (DashboardPage, EventDetailPage, SavedEventsPage, NotFoundPage).
+"src/theme/theme.js" — Custom Material UI theme configuration.
+
+    Setup and Run Instructions:
+Install dependencies:
+npm install
+
+Start the development server:
+npm run dev
+
+Build for production:
+npm run build
+
+Preview the production build locally:
+npm run preview
+
